@@ -1,34 +1,93 @@
-# Agentic AI Policy Assistant
+# AI Policy Assistant
 
-A beginner-friendly policy question-answering application built with LangChain, LangGraph, Groq and Streamlit.
+An AI-powered assistant that answers employee policy questions using LangChain, LangGraph and Groq. It routes questions to the appropriate department, loads the matching policy file and generates an answer based on its contents.
 
-## How it works
-1. LangGraph routes a question to HR, Finance, IT or an unknown branch using keywords.
-2. LangChain loads the selected sample policy and connects a prompt to the Groq model.
-3. The model answers from the supplied policy; Streamlit displays the result.
+## Features
 
-This is a simple routing workflow, not a vector database RAG system or an autonomous multi-agent system. Policies are fictional examples. Keyword routing is limited and can misclassify questions.
+- **Department routing:** Classifies questions into HR, Finance or IT using keywords.
+- **Policy file loading:** Loads the relevant department’s text file.
+- **LangChain integration:** Combines the prompt and language model to generate answers.
+- **LangGraph workflow:** Uses state, nodes and conditional edges to control the routing process.
+- **Fallback handling:** Responds when a question does not match a supported department.
+- **Streamlit interface:** Lets users ask questions and view responses.
 
-## Setup
-Use Python 3.11. Create and activate a virtual environment, then install dependencies:
+## Technologies Used
+
+- Python
+- LangChain
+- LangGraph
+- Groq API
+- Streamlit
+- python-dotenv
+
+## How It Works
+
+1. The user enters a question in Streamlit.
+2. LangGraph checks the question for department-specific keywords.
+3. The workflow loads the matching policy file.
+4. LangChain sends the question and policy text to the Groq-hosted language model.
+5. The assistant displays the generated answer.
+
+## Project Structure
+
+```text
+Agentic_AI_Policy_Assistant/
+├── data/
+│   ├── hr_policy.txt
+│   ├── finance_policy.txt
+│   └── it_policy.txt
+├── config.py
+├── langchain_pipeline.py
+├── langgraph_workflow.py
+├── app.py
+├── .env
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+## Example Questions
+
+- How many days of annual leave can employees take?
+- What expenses are eligible for reimbursement?
+- What is the company’s password policy?
+
+## Installation
+
+### 1. Clone the repository
 
 ```bash
-python -m venv venv
-# Windows PowerShell:
-.\\venv\\Scripts\\Activate.ps1
+git clone https://github.com/YOUR-USERNAME/Agentic_AI_Policy_Assistant.git
+cd Agentic_AI_Policy_Assistant
+```
+
+### 2. Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-Copy `.env.example` to `.env` and add your Groq API key. Never commit `.env`. Set `GROQ_MODEL` to a model available in your Groq account.
+### 3. Configure the Groq API key
 
-Test in the terminal:
-```bash
-python test_agent.py
+Create a `.env` file in the project’s root directory:
+
+```env
+GROQ_API_KEY=your_groq_api_key
 ```
 
-Run the interface:
+### 4. Run the application
+
 ```bash
 streamlit run app.py
 ```
 
-Example questions: How many annual leave days do employees get? How do I claim travel expenses? How do I reset my password?
+## Current Scope
+
+This project demonstrates department-based routing and LLM workflow orchestration. It uses keyword matching and predefined policy files rather than embeddings or vector search.
+
+## Learning Outcomes
+
+- Building LLM chains with LangChain
+- Managing workflow state and conditional routing with LangGraph
+- Integrating the Groq API
+- Developing an interactive AI assistant with Streamlit
